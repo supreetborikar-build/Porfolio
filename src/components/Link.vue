@@ -13,6 +13,8 @@ const props = defineProps<{
   replace?: boolean;
 }>();
 
+const isMailto = computed(() => (props.href || props.to || "").startsWith("mailto:"));
+
 const resolvedTo = computed(() => {
   const base = props.href || props.to || "/";
 
@@ -48,7 +50,7 @@ const handleClick = (event: MouseEvent) => {
     v-if="props.external"
     :is="props.renderAs || 'a'"
     :href="props.href || props.to"
-    target="_blank"
+    :target="isMailto ? '_self' : '_blank'"
     rel="noopener noreferrer"
     v-bind="attrs"
   >
